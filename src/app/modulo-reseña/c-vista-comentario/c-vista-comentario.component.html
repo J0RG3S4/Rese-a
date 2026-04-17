@@ -1,0 +1,34 @@
+<ion-card class="comentario-card">
+  <div class="comentarios-container">
+    <h2 class="comentarios-titulo">
+      <ion-icon name="star" class="icon-titulo"></ion-icon>
+      Mis reseñas
+    </h2>
+    <div class="comentarios-grid">
+      <div *ngFor="let comentario of comentarios" class="comentario-item">
+        <div class="comentario-header">
+          <div class="chip-dorado chip-principal">
+            <span class="titulo-texto">{{ comentario.titulo }}</span>
+            <div class="stars-inline">
+              <ion-icon
+                *ngFor="let i of generarEstrellas(5)"
+                [name]="estrellaLlena(i, comentario.calificacion) ? 'star' : 'star-outline'"
+                class="star-icon-small">
+              </ion-icon>
+            </div>
+          </div>
+          <div class="chip-dorado chip-pagina">
+            <span class="pagina-texto">pág. {{ comentario.pagina }}</span>
+          </div>
+        </div>
+        <p class="comentario-texto">{{ comentario.texto }}</p>
+      </div>
+    </div>
+    <div class="boton-container">
+      <ion-button class="btn-resena" routerLink="/resena">
+        <ion-icon name="pencil" slot="start"></ion-icon>
+        Escribir Reseña
+      </ion-button>
+    </div>
+  </div>
+</ion-card>

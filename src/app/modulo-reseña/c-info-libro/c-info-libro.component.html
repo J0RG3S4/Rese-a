@@ -1,0 +1,36 @@
+<ion-card class="book-card">
+  <ion-grid fixed>
+    <ion-row class="ion-align-items-center">
+      
+      <ion-col size="12" size-md="4" class="ion-no-padding">
+        <div class="image-wrapper">
+          <ion-img [src]="libro.imagen" class="book-cover"></ion-img>
+        </div>
+      </ion-col>
+
+      <ion-col size="12" size-md="8">
+        <div class="info-container">
+          
+          <div class="header-content">
+            <h1 class="book-title">{{ libro.titulo }}</h1>
+            <p class="author">por {{ libro.autor }}</p>
+          </div>
+
+          <div class="label-row">
+            <ion-chip *ngFor="let item of libro.chips">
+              <ion-label>{{ item }}</ion-label>
+            </ion-chip>
+          </div>
+
+          <hr class="styled-divider">
+
+          <h3 class="review-header">Reseña General</h3>
+          <p class="review-text">{{ libro.resena }}</p>
+
+        </div>
+      </ion-col>
+      
+    </ion-row>
+  </ion-grid>
+</ion-card>
+

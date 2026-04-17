@@ -1,0 +1,25 @@
+<ion-content class="ion-padding page-container">
+  
+  <div class="page-header">
+    <h2 class="page-title">Mi libro</h2>
+    <h4 class="page-subtitle">Mi experiencia en el club de lectura</h4>
+  </div>
+
+  <div class="boton-control-container ion-text-center" *ngIf="!contenidoRevelado">
+    <ion-button 
+      (click)="revelarInformacion()" 
+      class="btn-estado-libro">
+      <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+      Libro recibido
+    </ion-button>
+  </div>
+
+  <app-c-info-libro 
+    [libro]="miInfoLibro"
+    [class.difuminado]="!contenidoRevelado">
+  </app-c-info-libro>
+
+  <app-c-vista-comentario *ngIf="contenidoRevelado">
+  </app-c-vista-comentario>
+
+</ion-content>

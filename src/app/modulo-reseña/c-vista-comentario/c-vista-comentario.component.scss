@@ -1,0 +1,125 @@
+/* Aplicamos el estilo de contorno y fondo de .book-card a nuestra tarjeta */
+.comentario-card {
+  --background: #fff8e7; // El color crema de la book-card
+  background: #fff8e7;
+  margin: 16px;
+  border-radius: 20px; // Bordes más redondeados como pediste
+  
+  /* Sombra multinivel para ese efecto de elevación suave */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02),
+              0 10px 20px rgba(0, 0, 0, 0.01);
+              
+  padding: 14px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(19, 44, 67, 0.1); // Contorno sutil azul oscuro
+  overflow: hidden;
+}
+
+.comentarios-container {
+  padding: 10px 20px; // Ajustado para coincidir con info-container
+}
+
+.comentarios-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #132c43;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+
+  .icon-titulo {
+    color: #a67c52;
+  }
+}
+
+/* Mantenemos el Grid de 2 columnas */
+.comentarios-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Estilo de los items individuales (las reseñas) */
+.comentario-item {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(19, 44, 67, 0.08); // Un borde más acorde al nuevo estilo
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.comentario-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px; 
+  margin-bottom: 12px;
+}
+
+/* Chips dorados con el estilo que ya te gustaba */
+.chip-dorado {
+  display: flex;
+  align-items: center;
+  border: 1px solid #a67c52;
+  border-radius: 20px;
+  padding: 4px 12px;
+  background: #ffffff;
+}
+
+.chip-principal {
+  gap: 10px;
+  .titulo-texto {
+    color: #a67c52;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .stars-inline {
+    display: flex;
+    gap: 1px;
+    border-left: 1px solid rgba(166, 124, 82, 0.2);
+    padding-left: 8px;
+    .star-icon-small {
+      font-size: 0.85rem;
+      color: #f1c40f;
+    }
+  }
+}
+
+.chip-pagina {
+  .pagina-texto {
+    font-family: 'Lora', serif;
+    font-size: 0.8rem;
+    color: #a67c52;
+    font-weight: 600;
+    font-style: italic;
+  }
+}
+
+.comentario-texto {
+  font-family: 'Lora', serif;
+  color: #132c43;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.boton-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+
+  .btn-resena {
+    --background: #a67c52;
+    --color: #ffffff;
+    --border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.75rem;
+  }
+}

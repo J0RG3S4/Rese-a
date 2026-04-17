@@ -1,0 +1,63 @@
+$book-dark: #132c43;
+$book-brown: #a67c52;
+
+.page-container {
+  --background: #ffffff;
+}
+
+.page-header {
+  margin-bottom: 24px;
+  text-align: center;
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: $book-dark;
+  }
+
+  .page-subtitle {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    color: $book-dark;
+    font-style: italic;
+  }
+}
+
+.boton-control-container {
+  margin: 10px 0 30px 0;
+  
+  .btn-estado-libro {
+    /* Estilo idéntico al botón de escribir reseña */
+    --background: #a67c52 !important;
+    --color: #ffffff;
+    --border-radius: 8px; 
+    font-weight: bold;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    height: 42px;
+    --box-shadow: 0 4px 10px rgba(166, 124, 82, 0.2);
+  }
+}
+
+/* Efecto de difuminado y transición */
+app-c-info-libro {
+  display: block;
+  transition: filter 0.8s ease-in-out;
+  
+  &.difuminado {
+    filter: blur(15px);
+    pointer-events: none;
+  }
+}
+
+/* Animación para que las reseñas aparezcan suavemente */
+app-c-vista-comentario {
+  display: block;
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,83 @@
+.book-card {
+  --background: #fff8e7;
+  background: #fff8e7;
+  margin: 16px;
+  border-radius: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02),
+              0 10px 20px rgba(0, 0, 0, 0.01);
+  padding: 14px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(19, 44, 67, 0.1);
+  overflow: hidden; // Para que la imagen respete los bordes si es necesario
+}
+
+.info-container {
+  padding: 10px 20px;
+}
+
+.header-content {
+  text-align: left; // Asegura alineación a la izquierda
+  
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    color: #132c43;
+    font-size: 2.2rem; // Un poco más grande como en tu imagen
+    margin: 0; // Quitamos margen para que no se separe del autor
+    font-weight: 700;
+  }
+
+  .author {
+    font-family: 'Lora', serif;
+    color: #a67c52; // Tono café ocre
+    font-size: 1.2rem;
+    margin: 4px 0 12px 0; // Pequeño margen superior para respirar
+  }
+}
+
+.label-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+
+  ion-chip {
+    --background: #ece7e0;
+    --color: #132c43;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+}
+
+.review-header {
+  font-family: 'Playfair Display', serif;
+  color: #a67c52;
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.review-text {
+  font-family: 'Lora', serif;
+  color: #132c43;
+  line-height: 1.6;
+  margin-top: 0;
+}
+
+.styled-divider {
+  border: 0;
+  border-top: 1px solid rgba(19, 44, 67, 0.1);
+  margin: 20px 0;
+}
+
+.image-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+
+  .book-cover {
+    width: 100%;
+    max-width: 260px;
+    border-radius: 4px;
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.15);
+  }
+}

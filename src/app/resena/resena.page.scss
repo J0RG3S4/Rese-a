@@ -1,0 +1,22 @@
+// book.page.scss
+
+// Definimos colores para la página
+$page-background: #f9f5ef ; // Color crema claro de fondo
+$book-brown: #132c43; // Un siena/marrón para títulos
+
+.page-container {
+  --background: #ffffff ;
+}
+
+.page-header {
+  margin-bottom: 24px;
+  padding: 0 16px; 
+  text-align: center;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: bold;
+  color: $book-brown;
+  margin: 0 0 8px 0;
+}

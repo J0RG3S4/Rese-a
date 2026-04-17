@@ -1,0 +1,113 @@
+<ion-card class="progress-card">
+
+  <div class="header-section">
+    <ion-icon name="book-outline" class="book-icon"></ion-icon>
+    <h2 class="header-title">Tu progreso de lectura</h2>
+  </div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="3">
+        <div class="control-group">
+          <label>Página Actual</label>
+          <input
+            type="number"
+            class="custom-input"
+            [(ngModel)]="paginaActual"
+            (ngModelChange)="validarPagina()">
+        </div>
+      </ion-col>
+
+      <ion-col size="3">
+        <div class="control-group">
+          <label>Páginas Totales</label>
+          <div class="fixed-value">{{ totalPaginas }}</div>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12">
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span class="progress-title">Tu progreso de lectura</span>
+            <span class="progress-percentage">{{ porcentajeVisual }}%</span>
+          </div>
+          <ion-progress-bar [value]="progresoDecimal"></ion-progress-bar>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12">
+        <div class="page-indicator">
+          Página {{ paginaActual }} de {{ totalPaginas }}
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <!-- PREGUNTAS -->
+    <ion-row>
+      <ion-col size="12" size-md="6">
+        <div class="questions-box">
+          <h3 class="section-title">¿Qué te parece el libro?</h3>
+          <div class="question-item">
+            <label>{{ etiquetas.p1 }}</label>
+            <div class="stars">
+              <ion-icon *ngFor="let star of [1,2,3,4,5]"
+                [name]="respuestas.p1 >= star ? 'star' : 'star-outline'"
+                (click)="calificar('p1', star)">
+              </ion-icon>
+            </div>
+          </div>
+
+          <div class="question-item">
+            <label>{{ etiquetas.p2 }}</label>
+            <div class="stars">
+              <ion-icon *ngFor="let star of [1,2,3,4,5]"
+                [name]="respuestas.p2 >= star ? 'star' : 'star-outline'"
+                (click)="calificar('p2', star)">
+              </ion-icon>
+            </div>
+          </div>
+
+          <div class="question-item">
+            <label>{{ etiquetas.p3 }}</label>
+            <div class="stars">
+              <ion-icon *ngFor="let star of [1,2,3,4,5]"
+                [name]="respuestas.p3 >= star ? 'star' : 'star-outline'"
+                (click)="calificar('p3', star)">
+              </ion-icon>
+            </div>
+          </div>
+        </div>
+      </ion-col>
+
+      <!--RESEÑA -->
+      <ion-col size="12" size-md="6">
+        <div class="review-box">
+          <h3 class="section-title">Escribe tu reseña</h3>
+          <ion-textarea
+            [(ngModel)]="resenaTexto"
+            maxlength="450"
+            counter="true"
+            rows="6">
+          </ion-textarea>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <!-- BOTÓN -->
+    <ion-row class="button-row">
+      <ion-col size="6" offset="3">
+        <ion-button
+          (click)="enviarResena()"
+          expand="block"
+          class="submit-btn"
+          [disabled]="!resenaTexto || resenaTexto.trim().length === 0">
+          Enviar reseña
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-card>
